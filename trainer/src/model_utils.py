@@ -204,6 +204,7 @@ def epoch(model, train_loader, batch_size,
     fns = 0
     defined_total = 0
     loss_sum = 0
+    samples_processed = 0
 
     for step, (photo_tiles,
                foreground_tiles,
@@ -253,8 +254,9 @@ def epoch(model, train_loader, batch_size,
         fns += torch.sum((foregrounds_list == 1) * (preds_list == 0)).cpu().numpy()
         defined_total += torch.sum(defined_list > 0).cpu().numpy()
         loss_sum += loss.item()
+        samples_processed += photo_tiles.shape[0]
         # https://github.com/googlecolab/colabtools/issues/166
-        print(f"\rTraining: {(step+1) * batch_size}/"
+        print(f"\rTraining: {samples_processed}/"
                 f"{len(train_loader.dataset)} "
                 f" loss={round(loss.item(), 3)}",
                 end='', flush=True)

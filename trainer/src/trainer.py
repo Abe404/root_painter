@@ -315,6 +315,7 @@ class Trainer():
         fns = 0
         defined_total = 0
         loss_sum = 0
+        samples_processed = 0
         for step, (photo_tiles,
                    foreground_tiles,
                    defined_tiles) in enumerate(train_loader):
@@ -356,8 +357,9 @@ class Trainer():
             defined_total += torch.sum(defined_list > 0).cpu().numpy()
             loss_sum += loss.item() # float
 
+            samples_processed += photo_tiles.shape[0]
             # https://github.com/googlecolab/colabtools/issues/166
-            print(f"\rTraining: {(step+1) * self.bs}/"
+            print(f"\rTraining: {samples_processed}/"
                   f"{len(train_loader.dataset)} "
                   f" loss={round(loss.item(), 3)}",
                   end='', flush=True)
@@ -366,6 +368,7 @@ class Trainer():
             if not self.training:
                 return
 
+        print()
         duration = round(time.time() - epoch_start, 3)
         print('epoch train duration', duration)
         avg_loss = loss_sum / (step + 1)

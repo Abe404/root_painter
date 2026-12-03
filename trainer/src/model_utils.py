@@ -262,6 +262,7 @@ def epoch(model, train_loader, batch_size,
                 end='', flush=True)
         if stop_fn and stop_fn():
             return None
+    print()
     avg_loss = loss_sum / (step + 1)
     return (tps, fps, tns, fns, defined_total, avg_loss)
 

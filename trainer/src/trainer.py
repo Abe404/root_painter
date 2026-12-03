@@ -368,6 +368,7 @@ class Trainer():
             if not self.training:
                 return
 
+        print()
         duration = round(time.time() - epoch_start, 3)
         print('epoch train duration', duration)
         avg_loss = loss_sum / (step + 1)
